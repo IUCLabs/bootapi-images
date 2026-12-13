@@ -1,10 +1,10 @@
 # bootapi-images
 
 Builds the AlmaLinux 9 **node rootfs** tarball that
-[bootapi](https://git.unkin.net/unkin/bootapi)'s image-based provisioning unpacks
-with Anaconda `liveimg`. On a `v*` tag it publishes
-`almalinux9-node-<ver>.tar.zst` to the artifactapi `rootfs-images` local repo,
-where the [bootapi-templates](https://git.unkin.net/unkin/bootapi-templates)
+[bootapi](https://github.com/IUCLabs/bootapi)'s image-based provisioning unpacks
+with Anaconda `liveimg`. Released images are
+`almalinux9-node-<ver>.tar.zst` in the artifactapi `rootfs-images` local repo,
+where the [bootapi-templates](https://github.com/IUCLabs/bootapi-templates)
 `almalinux9-image` catalog entry's `rootfs_tarball` points.
 
 This is the build half; the kickstart/catalog that *consumes* the tarball live in
@@ -23,14 +23,15 @@ added from the puppet platform repo in `scripts/build-rootfs.sh`. Per-host confi
 ```
 packages.txt            # bake list (one package per line)
 scripts/build-rootfs.sh # dnf --installroot -> tar.zst
-.woodpecker/            # pre-commit + lint (PR); release build+upload (v* tag)
+.github/workflows/      # pre-commit + actionlint/zizmor (PR, main)
 Makefile                # build / lint / patch|minor|major
 ```
 
 ## Releasing an image
 
-`make patch|minor|major` tags `v<x.y.z>` and pushes; CI builds the rootfs and
-uploads `almalinux9-node-<x.y.z>.tar.zst`. Then bump `rootfs_tarball` in the
+There is no release workflow yet: build locally and `PUT`
+`dist/almalinux9-node-<x.y.z>.tar.zst` to
+`https://artifactapi.k8s.syd1.au.unkin.net/api/v2/remotes/rootfs-images/files/`. Then bump `rootfs_tarball` in the
 bootapi-templates `almalinux9-image` catalog entry to the new version (immutable;
 overwrites are 409-rejected).
 

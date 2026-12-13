@@ -12,7 +12,7 @@ lint:
 clean:
 	rm -rf rootfs/ dist/
 
-# --- version bump: tag + push triggers the release pipeline (build + upload) ---
+# --- version bump: tag + push ---
 _LATEST := $(shell git tag --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$$' | head -1)
 _BASE   := $(if $(_LATEST),$(_LATEST),v0.0.0)
 _MAJ    := $(shell echo $(_BASE) | sed 's/^v//' | cut -d. -f1)

@@ -1,0 +1,6 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "IUCLabs/*": ref-pin
+        "*": hash-pin
